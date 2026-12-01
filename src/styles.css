@@ -249,3 +249,132 @@ legend { font-stretch: 112%; font-weight: 700; font-size: 15px; padding: 0; marg
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* =====================================================================
+   Étape 2 : modules production, inventaire, achats, finances
+   ===================================================================== */
+
+/* Navigation : défile horizontalement si l'écran est étroit */
+.entete nav { overflow-x: auto; scrollbar-width: none; }
+.entete nav::-webkit-scrollbar { display: none; }
+.entete nav button { white-space: nowrap; flex-shrink: 0; }
+
+/* Fenêtres */
+.voile-centre { justify-content: center; align-items: flex-start; padding: 6vh 16px 16px; overflow-y: auto; }
+.modal { width: min(620px, 100%); background: var(--surface); border-radius: var(--rayon); display: flex; flex-direction: column; max-height: 88vh; }
+.modal-large { width: min(860px, 100%); }
+.modal-corps { padding: 16px 24px; overflow-y: auto; }
+.tiroir-cadre { display: flex; flex-direction: column; height: 100%; }
+.aide-champ { color: var(--encre-2); font-size: 12.5px; }
+
+/* Boutons et petits éléments */
+.btn-petit { padding: 5px 10px; font-size: 13px; }
+a.btn { display: inline-block; text-decoration: none; color: inherit; }
+.muet { color: var(--encre-2); font-size: 14px; margin: 4px 0; }
+.texte-alerte { color: var(--danger); }
+.centre { text-align: center !important; }
+.pastille-statut { display: inline-block; padding: 3px 9px; border-radius: 4px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.case { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--encre-2); white-space: nowrap; }
+.case input { width: auto; }
+
+/* Onglets */
+.onglets { display: flex; gap: 2px; border-bottom: 1px solid var(--trait); margin-bottom: 16px; overflow-x: auto; }
+.onglets button {
+  border: 0; background: none; padding: 10px 14px; font-weight: 600; color: var(--encre-2); cursor: pointer;
+  border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;
+}
+.onglets button:hover { color: var(--encre); }
+.onglets button.actif { color: var(--encre); border-bottom-color: var(--fer); }
+.onglet-compte { background: var(--danger); color: #fff; font-size: 11.5px; padding: 0 7px; border-radius: 999px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.legende { margin: -8px 0 14px; font-size: 13px; }
+
+/* Blocs et listes */
+.bloc { margin-bottom: 22px; }
+.bloc-titre { font-size: 16px; margin: 0 0 8px; display: flex; align-items: baseline; gap: 8px; }
+.carte { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 18px 20px; }
+.carte > h2 { margin-bottom: 12px; }
+.defilement > .liste { min-width: 640px; }
+.liste td { vertical-align: middle; }
+.liste td small, .mini-table td small { color: var(--encre-2); font-size: 12.5px; }
+.liste .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.liste-cliquable tbody tr { cursor: pointer; }
+.liste-cliquable tbody tr:hover { background: var(--surface-2); }
+.liste tr.desactive td { color: var(--encre-2); }
+.col-case { width: 36px; }
+.col-case input { width: 16px; height: 16px; }
+.lien-sku { color: var(--fer); font-size: 13px; }
+.liste code { font-size: 12.5px; }
+
+/* Ajustement rapide du stock */
+.stock-rapide { display: inline-flex; align-items: center; border: 1px solid var(--trait); border-radius: var(--rayon); overflow: hidden; }
+.stock-rapide button { border: 0; background: var(--surface-2); width: 28px; height: 28px; cursor: pointer; font-size: 16px; line-height: 1; color: var(--encre-2); }
+.stock-rapide button:hover { background: var(--trait); color: var(--encre); }
+.stock-rapide span { min-width: 42px; text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; }
+.stock-bas { color: var(--danger); }
+
+/* Sous-sections de la fiche job */
+.sous-section { border-top: 1px solid var(--trait); padding-top: 14px; margin-top: 6px; margin-bottom: 14px; }
+.sous-section-tete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.sous-section h3 { margin: 0; font-size: 15px; font-stretch: 112%; }
+.mini-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.mini-table th { text-align: left; font-size: 12px; color: var(--encre-2); font-weight: 600; padding: 6px 6px; border-bottom: 1px solid var(--trait); }
+.mini-table td { padding: 7px 6px; border-bottom: 1px solid var(--trait); vertical-align: top; }
+.mini-table tr.annule td { text-decoration: line-through; color: var(--encre-2); }
+.mini-table tbody tr:hover { background: var(--surface-2); }
+
+/* Choix segmenté (retraits) */
+.choix-segment { display: flex; border: 1px solid var(--trait); border-radius: var(--rayon); overflow: hidden; margin-bottom: 12px; }
+.choix-segment label { flex: 1; text-align: center; padding: 8px 10px; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--encre-2); }
+.choix-segment label.actif { background: var(--fer); color: #fff; }
+.choix-segment input { position: absolute; opacity: 0; pointer-events: none; }
+.choix-segment label:has(input:focus-visible) { outline: 2px solid var(--fer); outline-offset: -2px; }
+
+/* Achats */
+.entree-qte { width: 78px; padding: 5px 6px; text-align: center; }
+.entree-montant { width: 120px; padding: 5px 8px; text-align: right; }
+.barre-action { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--trait); background: var(--surface-2); flex-wrap: wrap; }
+.barre-action > span:first-child { color: var(--encre-2); font-size: 14px; margin-right: auto; }
+.cartes-commandes { display: flex; flex-direction: column; gap: 8px; }
+.carte-commande { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); }
+.carte-commande-tete { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: none; padding: 12px 14px; cursor: pointer; text-align: left; }
+.carte-commande-titre { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.carte-commande-titre small { color: var(--encre-2); font-size: 12.5px; }
+.carte-commande-meta { color: var(--encre-2); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.carte-commande-corps { padding: 0 14px 4px; }
+.carte-commande-corps .barre-action { margin: 8px -14px 0; border-radius: 0 0 var(--rayon) var(--rayon); }
+
+/* Finances */
+.cartes-chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: var(--rayon); overflow: hidden; margin-bottom: 18px; }
+.chiffre { background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+.chiffre span { font-size: 13px; color: var(--encre-2); font-weight: 600; }
+.chiffre strong { font-size: 22px; font-stretch: 112%; font-weight: 750; font-variant-numeric: tabular-nums; }
+.chiffre small { color: var(--encre-2); font-variant-numeric: tabular-nums; }
+.chiffre-fort { background: var(--fer-fonce); }
+.chiffre-fort span, .chiffre-fort small { color: #C9D5DE; }
+.chiffre-fort strong { color: #fff; }
+.ligne-detail > td { background: var(--surface-2); padding: 14px 16px !important; cursor: default; }
+.detail-couts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.detail-couts h4 { margin: 0 0 6px; font-size: 14px; }
+.liste-couts { list-style: none; margin: 0 0 8px; padding: 0; }
+.liste-couts li { display: grid; grid-template-columns: 1fr auto 32px; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--trait); font-size: 13.5px; }
+.liste-couts li span:nth-child(2) { font-variant-numeric: tabular-nums; }
+.liste-couts .auto { font-size: 11px; color: var(--encre-2); text-align: center; }
+.ajout-ligne { display: flex; gap: 6px; }
+.ajout-ligne input:first-child { flex: 1; }
+.ajout-ligne input[type=number] { width: 110px; }
+.table-er td .pct { display: block; color: var(--encre-2); font-size: 12px; }
+.ligne-section td { background: var(--surface-2); font-weight: 700; font-size: 13px; color: var(--encre-2); }
+.ligne-total td { font-weight: 700; border-top: 2px solid var(--trait); }
+.ligne-benefice td { background: var(--surface-2); }
+.lien-ligne { border: 0; background: none; padding: 0; font-weight: 600; cursor: pointer; text-align: left; }
+.lien-ligne:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rangee-3 { grid-template-columns: repeat(3, 1fr); align-items: end; }
+.table-objectifs td:first-child { font-weight: 600; white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .cartes-chiffres { grid-template-columns: 1fr 1fr; }
+  .detail-couts { grid-template-columns: 1fr; }
+  .rangee-3 { grid-template-columns: 1fr; }
+  .carte-commande-meta { display: none; }
+  .modal-corps { padding: 14px 16px; }
+}
