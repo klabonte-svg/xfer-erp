@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { useToast } from '../lib/toast'
+import ProductionJob from './ProductionJob'
 import { ETAPES, STATUTS_PROJET, STATUTS_VISITE, peut, peutModifierChamp } from '../lib/statuts'
 
 const VIDE = {
@@ -93,7 +94,7 @@ export default function JobDrawer({ job, equipes, onFermer, onEnregistre, onSupp
   return (
     <div className="voile" onMouseDown={(e) => e.target === e.currentTarget && onFermer()}>
       <aside className="tiroir" role="dialog" aria-modal="true" aria-labelledby="titre-tiroir">
-        <form onSubmit={enregistrer}>
+        <div className="tiroir-cadre">
           <header className="tiroir-tete">
             <div>
               <p className="tiroir-numero">{nouveau ? 'Nouveau job' : job.numero}</p>
@@ -103,6 +104,7 @@ export default function JobDrawer({ job, equipes, onFermer, onEnregistre, onSupp
           </header>
 
           <div className="tiroir-corps">
+            <form id="fiche-job" onSubmit={enregistrer}>
             {!peut.toutModifier(role) && !nouveau && (
               <p className="note-role">Tu peux mettre à jour les étapes de production et les notes.</p>
             )}
@@ -160,6 +162,8 @@ export default function JobDrawer({ job, equipes, onFermer, onEnregistre, onSupp
               <span>Notes</span>
               <textarea rows={4} value={form.notes} onChange={maj('notes')} disabled={!modifiable('notes')} />
             </label>
+            </form>
+            {!nouveau && <ProductionJob projetId={job.id} />}
           </div>
 
           <footer className="tiroir-pied">
@@ -168,11 +172,11 @@ export default function JobDrawer({ job, equipes, onFermer, onEnregistre, onSupp
             )}
             <span className="espace" />
             <button type="button" className="btn" onClick={onFermer}>Annuler</button>
-            <button type="submit" className="btn btn-primaire" disabled={envoi}>
+            <button type="submit" form="fiche-job" className="btn btn-primaire" disabled={envoi}>
               {envoi ? 'Enregistrement…' : nouveau ? 'Créer le job' : 'Enregistrer'}
             </button>
           </footer>
-        </form>
+        </div>
       </aside>
     </div>
   )
