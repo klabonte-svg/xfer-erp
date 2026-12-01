@@ -6,6 +6,24 @@ import Connexion from './pages/Connexion'
 import ChoisirMotDePasse from './pages/ChoisirMotDePasse'
 import Tableau from './pages/Tableau'
 import Acces from './pages/Acces'
+import Termines from './pages/Termines'
+import Retraits from './pages/Retraits'
+import Inventaire from './pages/Inventaire'
+import Commandes from './pages/Commandes'
+import Finances from './pages/Finances'
+
+const PAGES = [
+  { id: 'jobs', libelle: 'Jobs', composant: Tableau, visible: () => true },
+  { id: 'termines', libelle: 'Terminés', composant: Termines, visible: peut.voirTermines },
+  { id: 'retraits', libelle: 'Retraits', composant: Retraits, visible: () => true },
+  { id: 'inventaire', libelle: 'Inventaire', composant: Inventaire, visible: peut.gererInventaire },
+  { id: 'commandes', libelle: 'Commandes', composant: Commandes, visible: peut.gererAchats },
+  { id: 'finances', libelle: 'Finances', composant: Finances, visible: peut.voirFinances },
+  { id: 'acces', libelle: 'Équipe et accès', composant: Acces, visible: peut.gererAcces },
+]
+
+const lireVue = () => { try { return localStorage.getItem('xfer-vue') || 'jobs' } catch { return 'jobs' } }
+const ecrireVue = (v) => { try { localStorage.setItem('xfer-vue', v) } catch { /* stockage indisponible */ } }
 
 function ConfigManquante() {
   return (
@@ -24,7 +42,8 @@ function ConfigManquante() {
 
 export default function App() {
   const auth = useAuth()
-  const [vue, setVue] = useState('jobs')
+  const [vue, setVueBrute] = useState(lireVue)
+  const setVue = (v) => { setVueBrute(v); ecrireVue(v) }
 
   if (!supabaseConfigure) return <ConfigManquante />
   if (auth.chargement) return <div className="chargement" aria-busy="true">Chargement…</div>
@@ -41,15 +60,18 @@ export default function App() {
       </main>
     )
 
+  const pagesVisibles = PAGES.filter((p) => p.visible(auth.role))
+  const page = pagesVisibles.find((p) => p.id === vue) || pagesVisibles[0]
+  const Page = page.composant
+
   return (
     <div className="app">
       <header className="entete">
         <span className="marque">XFer Forge</span>
         <nav aria-label="Navigation principale">
-          <button className={vue === 'jobs' ? 'actif' : ''} onClick={() => setVue('jobs')}>Jobs</button>
-          {peut.gererAcces(auth.role) && (
-            <button className={vue === 'acces' ? 'actif' : ''} onClick={() => setVue('acces')}>Équipe et accès</button>
-          )}
+          {pagesVisibles.map((p) => (
+            <button key={p.id} className={page.id === p.id ? 'actif' : ''} aria-current={page.id === p.id ? 'page' : undefined} onClick={() => setVue(p.id)}>{p.libelle}</button>
+          ))}
         </nav>
         <div className="utilisateur">
           <span className="utilisateur-nom">{auth.profil.nom || auth.profil.email}</span>
@@ -57,7 +79,7 @@ export default function App() {
           <button className="lien" onClick={auth.deconnexion}>Se déconnecter</button>
         </div>
       </header>
-      <main className="contenu">{vue === 'acces' && peut.gererAcces(auth.role) ? <Acces /> : <Tableau />}</main>
+      <main className="contenu"><Page key={page.id} /></main>
     </div>
   )
 }
