@@ -378,3 +378,10 @@ a.btn { display: inline-block; text-decoration: none; color: inherit; }
   .carte-commande-meta { display: none; }
   .modal-corps { padding: 14px 16px; }
 }
+
+/* Mobile : le menu passe sur sa propre ligne */
+@media (max-width: 720px) {
+  .entete { height: auto; flex-wrap: wrap; padding: 8px 14px 0; row-gap: 4px; }
+  .entete nav { order: 3; flex-basis: 100%; padding-bottom: 6px; }
+  .utilisateur { margin-left: auto; }
+}
